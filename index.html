@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Адольф Гитлер: краткая биография</title>
+<style>
+  :root {
+    --bg: #12101f;
+    --card: #1d1a33;
+    --text: #f2f0ff;
+    --muted: #a9a4cf;
+    --accent: #7c5cff;
+    --accent2: #ff5c9d;
+    --tg: #27a7e7;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    background: radial-gradient(circle at 15% 0%, #2a1f5c 0%, transparent 45%),
+                radial-gradient(circle at 90% 20%, #4a1a46 0%, transparent 40%),
+                var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 24px 20px 60px; }
+
+  /* Верхняя панель */
+  .topbar {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 12px; flex-wrap: wrap; margin-bottom: 36px;
+  }
+  .logo { font-weight: 800; letter-spacing: .5px; color: var(--muted); }
+
+  /* Кнопки Telegram */
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 22px; border-radius: 999px;
+    font-weight: 700; font-size: 1rem; text-decoration: none;
+    color: #fff; background: var(--tg);
+    border: 2px solid transparent;
+    transition: transform .15s ease, box-shadow .15s ease;
+    box-shadow: 0 6px 20px rgba(39,167,231,.35);
+  }
+  .btn:hover { transform: translateY(-3px) rotate(-1deg); box-shadow: 0 10px 26px rgba(39,167,231,.5); }
+  .btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .btn.alt {
+    background: transparent; border-color: var(--tg); color: var(--tg); box-shadow: none;
+  }
+  .btn.alt:hover { background: var(--tg); color: #fff; }
+  .btn svg { width: 20px; height: 20px; fill: currentColor; }
+
+  /* Шапка с фото в углу */
+  .hero {
+    position: relative;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border-radius: 28px;
+    padding: 40px 200px 40px 36px;
+    min-height: 240px;
+    box-shadow: 0 20px 50px rgba(124,92,255,.3);
+    overflow: hidden;
+  }
+  .hero h1 { font-size: clamp(2rem, 6vw, 3.4rem); line-height: 1.1; font-weight: 900; }
+  .hero p { margin-top: 12px; font-size: 1.1rem; opacity: .95; }
+  .tag {
+    display: inline-block; margin-bottom: 14px; padding: 4px 14px;
+    background: rgba(0,0,0,.28); border-radius: 999px; font-size: .85rem; font-weight: 700;
+  }
+  .photo {
+    position: absolute; top: 20px; right: 20px;
+    width: 150px; height: 190px; border-radius: 18px;
+    background: rgba(0,0,0,.3); border: 3px dashed rgba(255,255,255,.6);
+    display: flex; align-items: center; justify-content: center;
+    text-align: center; font-size: .78rem; padding: 10px; overflow: hidden;
+    transform: rotate(3deg);
+  }
+  .photo img {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  }
+
+  /* Карточки */
+  h2 { margin: 44px 0 16px; font-size: 1.6rem; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+  .fact { background: var(--card); border-radius: 18px; padding: 18px; }
+  .fact b { display: block; color: var(--muted); font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; }
+  .fact span { font-size: 1.05rem; font-weight: 700; }
+
+  .timeline { list-style: none; border-left: 3px solid var(--accent); padding-left: 0; }
+  .timeline li {
+    position: relative; background: var(--card); border-radius: 16px;
+    padding: 16px 18px; margin: 0 0 14px 22px;
+  }
+  .timeline li::before {
+    content: ""; position: absolute; left: -33px; top: 22px;
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--accent2); border: 3px solid var(--bg);
+  }
+  .year { color: var(--accent2); font-weight: 800; margin-right: 6px; }
+
+  .note {
+    background: var(--card); border-left: 5px solid var(--accent2);
+    border-radius: 16px; padding: 20px; margin-top: 10px;
+  }
+
+  .contact {
+    margin-top: 48px; text-align: center; background: var(--card);
+    border-radius: 24px; padding: 34px 20px;
+  }
+  .contact h2 { margin-top: 0; }
+  .contact p { color: var(--muted); margin-bottom: 20px; }
+  .btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+  footer { margin-top: 30px; text-align: center; color: var(--muted); font-size: .85rem; }
+
+  @media (max-width: 640px) {
+    .hero { padding: 200px 22px 28px; }
+    .photo { left: 50%; right: auto; top: 20px; margin-left: -75px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <div class="logo">ПОРТФОЛИО / ИСТОРИЯ</div>
+    <a class="btn" href="https://t.me/zhaduna" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.8 15.6l-.4 4.1c.6 0 .8-.3 1.2-.6l2.8-2.6 5.8 4.2c1.1.6 1.8.3 2.1-1l3.8-17.7c.4-1.6-.6-2.2-1.6-1.8L1.2 10.5c-1.5.6-1.5 1.5-.3 1.9l5.7 1.8L19.8 6c.6-.4 1.2-.2.7.2L9.8 15.6z"/></svg>
+      Написать в Telegram
+    </a>
+  </div>
+
+  <header class="hero">
+    <span class="tag">КРАТКАЯ БИОГРАФИЯ</span>
+    <h1>Адольф Гитлер</h1>
+    <p>Диктатор Германии (1933–1945), развязавший Вторую мировую войну и ответственный за Холокост.</p>
+    <div class="photo">
+      Здесь будет фото
+      <!-- Положи файл photo.jpg рядом с index.html, и фото появится само -->
+      <img src="photo.jpg" alt="Портрет Адольфа Гитлера" onerror="this.remove()">
+    </div>
+  </header>
+
+  <h2>Коротко</h2>
+  <section class="facts">
+    <div class="fact"><b>Родился</b><span>20 апреля 1889, Браунау-ам-Инн, Австро-Венгрия</span></div>
+    <div class="fact"><b>Умер</b><span>30 апреля 1945, Берлин (самоубийство)</span></div>
+    <div class="fact"><b>Партия</b><span>НСДАП (нацисты)</span></div>
+    <div class="fact"><b>Должность</b><span>Рейхсканцлер, с 1934 «фюрер»</span></div>
+  </section>
+
+  <h2>Основные этапы</h2>
+  <ul class="timeline">
+    <li><span class="year">1889</span> Родился в семье австрийского таможенного чиновника Алоиза Гитлера и Клары Гитлер.</li>
+    <li><span class="year">1907–1908</span> Дважды не был принят в Венскую академию художеств. Несколько лет жил в Вене в бедности.</li>
+    <li><span class="year">1914–1918</span> Переехал в Мюнхен, в Первую мировую воевал добровольцем в баварской армии, был награждён Железным крестом. Поражение Германии стало для него отправной точкой радикализации.</li>
+    <li><span class="year">1919–1921</span> Вступил в Германскую рабочую партию, позже переименованную в НСДАП, и в 1921 году возглавил её.</li>
+    <li><span class="year">1923–1924</span> Участвовал в неудавшемся «Пивном путче» в Мюнхене. Был осуждён и меньше года провёл в тюрьме Ландсберг, где написал книгу «Моя борьба».</li>
+    <li><span class="year">1933</span> 30 января назначен рейхсканцлером. Затем последовали пожар в Рейхстаге, чрезвычайные декреты и закон о чрезвычайных полномочиях, после чего демократия в Германии была фактически уничтожена.</li>
+    <li><span class="year">1934</span> После смерти президента Гинденбурга объединил посты канцлера и президента и стал «фюрером».</li>
+    <li><span class="year">1935–1938</span> Нюрнбергские расовые законы лишили евреев гражданских прав. В ноябре 1938 года прошла «Хрустальная ночь», массовый погром по всей Германии.</li>
+    <li><span class="year">1939</span> 1 сентября Германия напала на Польшу, началась Вторая мировая война.</li>
+    <li><span class="year">1941</span> 22 июня Германия напала на СССР. Нацистский режим перешёл к систематическому уничтожению евреев Европы.</li>
+    <li><span class="year">1943–1944</span> Поражения под Сталинградом и на Курской дуге, затем открытие второго фронта в Европе.</li>
+    <li><span class="year">1945</span> 30 апреля в осаждённом Берлине покончил с собой. 8 мая Германия капитулировала.</li>
+  </ul>
+
+  <h2>Последствия</h2>
+  <div class="note">
+    <p>Режим Гитлера несёт ответственность за Холокост: около шести миллионов евреев были уничтожены, а также миллионы цыган, советских военнопленных, людей с инвалидностью, поляков и других жителей оккупированных стран. Вторая мировая война стала самой кровопролитной в истории и унесла жизни десятков миллионов людей. Нацистские лидеры были осуждены Нюрнбергским трибуналом, а память об этих преступлениях остаётся предупреждением о цене ненависти и диктатуры.</p>
+  </div>
+
+  <section class="contact">
+    <h2>Связаться со мной</h2>
+    <p>Вопросы, предложения или просто хочешь обсудить тему? Пиши в Telegram.</p>
+    <div class="btns">
+      <a class="btn" href="https://t.me/zhaduna" target="_blank" rel="noopener noreferrer">Связь с фюрером</a>
+      <a class="btn" href="https://t.me/zhaduna" target="_blank" rel="noopener noreferrer">Написать мне</a>
+      <a class="btn alt" href="https://t.me/zhaduna" target="_blank" rel="noopener noreferrer">Мой Telegram</a>
+      <a class="btn alt" href="https://t.me/zhaduna" target="_blank" rel="noopener noreferrer">Связаться</a>
+    </div>
+  </section>
+
+  <footer>Учебный проект. Материал носит исторический, информационный характер.</footer>
+</div>
+</body>
+</html>
